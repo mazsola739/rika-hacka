@@ -143,7 +143,7 @@ button.btn[aria-pressed="true"] { border-color: var(--accent); background: var(-
 .legend { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 14px; margin-top: 8px; font-size: 13px; color: var(--muted); }
 .legend span { display: inline-flex; align-items: center; gap: 6px; }
 .sw { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
-.stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-bottom: 12px; }
+.stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-bottom: 12px; }
 .stat { background: var(--accent-soft); border-radius: 10px; padding: 10px 14px; min-width: 0; }
 .stat b { display: block; font-family: var(--font-display); font-size: 26px; font-weight: 600; font-variant-numeric: tabular-nums; color: var(--accent-text); line-height: 1.25; }
 .stat small { color: var(--muted); font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; }
@@ -235,12 +235,9 @@ footer a:focus-visible, .contact-open:focus-visible { outline: 2px solid var(--a
 
   <nav class="tabs" role="tablist" aria-label="Sections">
     <button class="tab" role="tab" id="tab-replay" aria-controls="replay" aria-selected="true">Replay</button>
-    <button class="tab" role="tab" id="tab-overview" aria-controls="overview" aria-selected="false" tabindex="-1">Overview</button>
-    <button class="tab" role="tab" id="tab-rules" aria-controls="rules" aria-selected="false" tabindex="-1">Rules</button>
+    <button class="tab" role="tab" id="tab-task" aria-controls="task" aria-selected="false" tabindex="-1">The task</button>
     <button class="tab" role="tab" id="tab-solver" aria-controls="solver" aria-selected="false" tabindex="-1">How it works</button>
-    <button class="tab" role="tab" id="tab-verification" aria-controls="verification" aria-selected="false" tabindex="-1">Verification</button>
-    <button class="tab" role="tab" id="tab-build" aria-controls="build" aria-selected="false" tabindex="-1">Build and code</button>
-    <button class="tab" role="tab" id="tab-notes" aria-controls="notes" aria-selected="false" tabindex="-1">Design notes</button>
+    <button class="tab" role="tab" id="tab-tests" aria-controls="tests" aria-selected="false" tabindex="-1">Tests and code</button>
   </nav>
 
   <main class="panels" id="panels">
@@ -268,23 +265,22 @@ footer a:focus-visible, .contact-open:focus-visible { outline: 2px solid var(--a
         <div class="panel">
           <div class="stats">
             <div class="stat"><small>Actions</small><b id="sCount">0</b></div>
-            <div class="stat"><small>First version</small><b id="sOld">0</b></div>
             <div class="stat"><small>Engine</small><b>Accepted</b></div>
           </div>
           <ol class="list" id="list"></ol>
           <pre class="xml" id="xml" aria-label="XML of the current action"></pre>
-          <p class="hint">Click the replay, then use ← → to step and space to play or pause. "First version" is the action count of the earlier version of this solver, which could not solve level 3.</p>
+          <p class="hint">Click the replay, then use ← → to step and space to play or pause.</p>
         </div>
       </div>
     </section>
 
-    <section id="overview" role="tabpanel" aria-labelledby="tab-overview" tabindex="0" hidden>
+    <section id="task" role="tabpanel" aria-labelledby="tab-task" tabindex="0" hidden>
       <div class="panel-doc">
-        <h2>Overview</h2>
+        <h2>The task</h2>
         <div class="cards" aria-label="Results on the example mazes">
-          <div class="card"><small>Level 1 · walls</small><b>11</b><span>actions, same as before</span></div>
-          <div class="card"><small>Level 2 · traps</small><b>17</b><span>actions, down from 21</span></div>
-          <div class="card"><small>Level 3 · rotation</small><b>8</b><span>actions, previously unsolved</span></div>
+          <div class="card"><small>Level 1 · walls</small><b>11</b><span>actions, walls only</span></div>
+          <div class="card"><small>Level 2 · traps</small><b>17</b><span>actions, one trap hit on purpose</span></div>
+          <div class="card"><small>Level 3 · rotation</small><b>8</b><span>actions, with rotations</span></div>
           <div class="card"><small>Random mazes</small><b>450</b><span>tested, 0 rejected by the engine</span></div>
         </div>
         <p>The challenge hands every entry a maze as an XML string and expects a list of actions back. The test engine replays those actions, and the maze counts as solved only if the player ends on the exit. The solver is a small command-line program:</p>
@@ -299,11 +295,6 @@ footer a:focus-visible, .contact-open:focus-visible { outline: 2px solid var(--a
         </div>
         <p>The test engine starts it as <code>node dist/solution.js "&lt;Maze&gt;…&lt;/Maze&gt;"</code>, waits up to 60 seconds, and reads the answer from standard output. Anything else printed there would break the XML, so the program prints nothing but the answer.</p>
         <p>The goal is the fewest actions. Every step and every rotation counts as one, so a half turn of a district costs two.</p>
-      </div>
-    </section>
-
-    <section id="rules" role="tabpanel" aria-labelledby="tab-rules" tabindex="0" hidden>
-      <div class="panel-doc">
         <h2>Rules</h2>
         <p>The rules below are what the challenge's test engine actually enforces. Every solution on this page was checked against that engine.</p>
         <h3>The board</h3>
@@ -362,7 +353,7 @@ footer a:focus-visible, .contact-open:focus-visible { outline: 2px solid var(--a
       <div class="panel-doc">
         <h2>How the solver works</h2>
         <h3>1. Parsing</h3>
-        <p><code>xml2json.ts</code> reads the start, the exit, the walls and the traps with regular expressions over the whole string. It does not care whether the XML arrives on one line, with Windows line endings, or with spaces around the numbers. The first version parsed line by line and broke on anything but one tag per line.</p>
+        <p><code>xml2json.ts</code> reads the start, the exit, the walls and the traps with regular expressions over the whole string. It does not care whether the XML arrives on one line, with Windows line endings, or with spaces around the numbers.</p>
         <h3>2. The model</h3>
         <ul>
           <li>Cells are numbered 0–288 (row × 17 + column). Each inner cell knows its district (0–8) and its position inside that district (0–24).</li>
@@ -380,7 +371,7 @@ footer a:focus-visible, .contact-open:focus-visible { outline: 2px solid var(--a
         <h3>4. The reduced maze</h3>
         <p>Any district except the player's own can be rotated at any time. So whether a cell can be reached depends only on three things: the cell, the orientation of the player's own district, and which traps are gone. That is 289 × 4 = 1,156 states per set of removed traps, against 289 × 4<sup>9</sup> ≈ 75.8 million for the full board. The reduced maze is used twice:</p>
         <ul>
-          <li><b>Exact solvability check.</b> Removing a trap never makes anything unreachable: the only thing a trap does is send the player back to the start, which is reachable anyway. So the solver keeps removing every reachable trap until the exit appears or nothing changes. Unsolvable level-3 mazes used to burn 25 seconds; now they are rejected in a few milliseconds.</li>
+          <li><b>Exact solvability check.</b> Removing a trap never makes anything unreachable: the only thing a trap does is send the player back to the start, which is reachable anyway. So the solver keeps removing every reachable trap until the exit appears or nothing changes. An unsolvable maze is rejected in a few milliseconds, without starting the search.</li>
           <li><b>Search estimate.</b> A breadth-first search backwards from the exit gives, for every reduced state, the number of steps needed if rotations were free and traps could be crossed. It never overestimates, and it never drops by more than the cost of an action. That makes it a consistent A* heuristic, so the search stays optimal.</li>
         </ul>
         <h3>5. A* search</h3>
@@ -393,10 +384,17 @@ footer a:focus-visible, .contact-open:focus-visible { outline: 2px solid var(--a
         </ul>
         <h3>6. Back to actions</h3>
         <p>The path is a list of states. Between two neighbouring states, every district whose orientation changed becomes one or two <code>Rotate</code> actions, using the cheaper direction. The movement becomes one <code>Step</code>. When a trap was triggered, the step's target is the trap, not the start where the player ended up. <code>json2xml.ts</code> prints the result.</p>
+        <h3>7. Design choices</h3>
+        <ul>
+          <li><b>What is optimised.</b> The solver minimises the number of actions. When two answers are equally short, it doesn't prefer either by distance or by time.</li>
+          <li><b>Conservative moves.</b> It never crosses a wall, never jumps over a trap, and never walks along the outer wall. A legal answer stays legal even if the engine's left/up path check is ever fixed.</li>
+          <li><b>Many traps.</b> The first 20 traps can be triggered. Any further traps are simply avoided like walls, which keeps the state small. The example mazes have at most three.</li>
+          <li><b>Never silent.</b> If no way out exists, the program prints an empty <code>&lt;Actions&gt;</code>, which the engine reports as "trapped" instead of crashing.</li>
+        </ul>
       </div>
     </section>
 
-    <section id="verification" role="tabpanel" aria-labelledby="tab-verification" tabindex="0" hidden>
+    <section id="tests" role="tabpanel" aria-labelledby="tab-tests" tabindex="0" hidden>
       <div class="panel-doc">
         <h2>Verification</h2>
         <p>Two independent checks were run on every maze.</p>
@@ -421,11 +419,6 @@ footer a:focus-visible, .contact-open:focus-visible { outline: 2px solid var(--a
           <li>Edge cases: a step longer than 14 cells, an exit right next to the start, a trap in the entrance, a corner-to-corner run, and an XML with Windows line endings and padded numbers.</li>
           <li>The build was reproduced with TypeScript 4.9.5 and the Dockerfile's compiler settings, and it also passes <code>--strict</code>. The Docker image itself was not run on the development machine.</li>
         </ul>
-      </div>
-    </section>
-
-    <section id="build" role="tabpanel" aria-labelledby="tab-build" tabindex="0" hidden>
-      <div class="panel-doc">
         <h2>Build and run</h2>
         <p>The scoring build uses the challenge's Dockerfile. It unpacks <code>src.zip</code> and <code>test.zip</code>, compiles the sources with TypeScript 4.9.5 and runs the example maze of the chosen level. Put the Dockerfile, <code>test.zip</code> and <code>src.zip</code> in one folder, then:</p>
         <pre class="code"><code>docker build --tag dt_maze_challenge .
@@ -446,26 +439,6 @@ node dist/solution.js "$(cat test/example_maze_3.txt)"</code></pre>
             <tr><td><a href="https://github.com/mazsola739/rika-hacka/blob/main/src/json2xml.ts" target="_blank" rel="noopener"><code>src/json2xml.ts</code></a></td><td>Actions to the XML format the engine reads.</td><td><code>json2xml</code></td></tr>
           </tbody>
         </table></div>
-      </div>
-    </section>
-
-    <section id="notes" role="tabpanel" aria-labelledby="tab-notes" tabindex="0" hidden>
-      <div class="panel-doc">
-        <h2>Design notes</h2>
-        <ul>
-          <li><b>What is optimised.</b> The solver minimises the number of actions. When two answers are equally short, it doesn't prefer either by distance or by time.</li>
-          <li><b>Conservative moves.</b> It never crosses a wall, never jumps over a trap, and never walks along the outer wall. A legal answer stays legal even if the engine's left/up path check is ever fixed.</li>
-          <li><b>Many traps.</b> The first 20 traps can be triggered. Any further traps are simply avoided like walls, which keeps the state small. The example mazes have at most three.</li>
-          <li><b>Never silent.</b> If no way out exists, the program prints an empty <code>&lt;Actions&gt;</code>, which the engine reports as "trapped" instead of crashing.</li>
-        </ul>
-        <h3>What changed from the first version</h3>
-        <ul>
-          <li>Level 3 was not supported at all. The program returned an empty answer.</li>
-          <li>Level 2: a step into a trap could be merged with the next step in the same direction, producing a step that went too far. Cells marked as visited before a trap reset also stayed blocked afterwards.</li>
-          <li>Steps longer than 14 cells were not split, which the engine rejects.</li>
-          <li>The search counted cells instead of actions, so its answers were often longer than necessary: 21 actions on the level 2 example instead of 17.</li>
-          <li>The parser only worked with one XML tag per line.</li>
-        </ul>
       </div>
     </section>
   </main>
@@ -503,9 +476,9 @@ node dist/solution.js "$(cat test/example_maze_3.txt)"</code></pre>
 
 <script>
 const DATA = [
-  {"level":1,"start":[9,1],"escape":[7,17],"old":"11","walls":[[2,6],[3,2],[3,3],[3,4],[3,6],[3,8],[3,9],[3,10],[3,11],[3,12],[3,13],[3,14],[3,15],[4,6],[4,15],[4,16],[5,3],[5,4],[5,5],[5,6],[5,8],[5,9],[5,10],[5,11],[5,12],[5,13],[6,3],[6,8],[6,13],[6,14],[6,15],[7,3],[7,5],[7,6],[7,7],[7,8],[7,11],[7,13],[8,3],[8,5],[8,7],[8,11],[8,13],[8,15],[8,16],[9,3],[9,5],[9,7],[9,9],[9,11],[9,13],[10,3],[10,5],[10,7],[10,9],[10,11],[10,13],[10,14],[10,15],[10,16],[11,3],[11,7],[11,9],[11,11],[11,13],[12,5],[12,7],[12,9],[12,11],[12,13],[13,2],[13,3],[13,4],[13,5],[13,7],[13,9],[13,11],[13,13],[13,14],[13,15],[14,7],[14,9],[14,11],[15,3],[15,4],[15,5],[15,6],[15,7],[15,9],[15,11],[15,12],[15,13],[15,14],[15,15],[15,16],[16,9]],"traps":[],"actions":[["S",2,1],["S",4,3],["S",2,2],["S",3,6],["S",2,3],["S",3,2],["S",2,7],["S",4,1],["S",2,2],["S",4,2],["S",2,1]]},
-  {"level":2,"start":[1,9],"escape":[17,9],"old":"21","walls":[[2,3],[2,12],[3,3],[3,5],[3,6],[3,7],[3,8],[3,9],[3,10],[3,12],[3,14],[3,15],[4,10],[4,15],[5,2],[5,3],[5,5],[5,6],[5,7],[5,8],[5,10],[5,12],[5,13],[5,15],[6,5],[6,10],[6,13],[6,15],[7,2],[7,3],[7,4],[7,5],[7,7],[7,8],[7,9],[7,10],[7,11],[7,12],[7,13],[7,15],[8,7],[8,11],[8,15],[9,3],[9,4],[9,5],[9,6],[9,7],[9,9],[9,10],[9,11],[9,13],[9,14],[9,15],[10,3],[10,13],[11,3],[11,4],[11,5],[11,6],[11,7],[11,9],[11,10],[11,11],[11,12],[11,13],[11,15],[11,16],[12,6],[12,13],[13,2],[13,3],[13,4],[13,6],[13,8],[13,9],[13,10],[13,12],[13,13],[13,14],[13,15],[14,6],[14,10],[14,15],[15,3],[15,4],[15,5],[15,6],[15,7],[15,9],[15,10],[15,11],[15,12],[15,13],[15,15]],"traps":[[2,4],[11,8],[16,13]],"actions":[["S",4,1],["S",1,5],["S",4,1],["S",1,5],["S",4,2],["S",2,5],["S",4,2],["S",1,3],["S",4,2],["S",1,4],["S",4,4],["S",2,3],["S",4,2],["S",1,3],["S",4,2],["S",2,7],["S",4,1]]},
-  {"level":3,"start":[1,9],"escape":[17,9],"old":"—","walls":[[2,3],[3,3],[3,5],[3,6],[3,7],[3,8],[3,9],[3,10],[3,11],[3,12],[3,14],[3,15],[4,5],[4,12],[4,15],[5,2],[5,3],[5,4],[5,5],[5,7],[5,9],[5,10],[5,11],[5,12],[5,13],[5,15],[6,3],[6,7],[6,13],[6,15],[7,3],[7,7],[7,8],[7,9],[7,10],[7,11],[7,15],[8,5],[8,7],[8,11],[8,12],[8,13],[8,14],[8,15],[9,2],[9,3],[9,5],[9,7],[9,8],[9,9],[9,11],[10,5],[10,9],[10,11],[10,13],[10,14],[10,15],[11,3],[11,4],[11,5],[11,6],[11,7],[11,9],[11,13],[12,7],[12,9],[12,10],[12,11],[12,12],[12,13],[12,14],[12,15],[12,16],[13,2],[13,3],[13,4],[13,5],[13,7],[14,5],[14,7],[14,8],[14,9],[14,10],[14,11],[14,12],[14,13],[14,14],[14,15],[15,3],[15,5],[15,8],[16,3],[16,8],[16,11]],"traps":[[13,14]],"actions":[["S",4,1],["S",2,7],["S",4,7],["S",1,4],["R",9,2],["S",4,6],["S",1,3],["S",4,2]]}
+  {"level":1,"start":[9,1],"escape":[7,17],"walls":[[2,6],[3,2],[3,3],[3,4],[3,6],[3,8],[3,9],[3,10],[3,11],[3,12],[3,13],[3,14],[3,15],[4,6],[4,15],[4,16],[5,3],[5,4],[5,5],[5,6],[5,8],[5,9],[5,10],[5,11],[5,12],[5,13],[6,3],[6,8],[6,13],[6,14],[6,15],[7,3],[7,5],[7,6],[7,7],[7,8],[7,11],[7,13],[8,3],[8,5],[8,7],[8,11],[8,13],[8,15],[8,16],[9,3],[9,5],[9,7],[9,9],[9,11],[9,13],[10,3],[10,5],[10,7],[10,9],[10,11],[10,13],[10,14],[10,15],[10,16],[11,3],[11,7],[11,9],[11,11],[11,13],[12,5],[12,7],[12,9],[12,11],[12,13],[13,2],[13,3],[13,4],[13,5],[13,7],[13,9],[13,11],[13,13],[13,14],[13,15],[14,7],[14,9],[14,11],[15,3],[15,4],[15,5],[15,6],[15,7],[15,9],[15,11],[15,12],[15,13],[15,14],[15,15],[15,16],[16,9]],"traps":[],"actions":[["S",2,1],["S",4,3],["S",2,2],["S",3,6],["S",2,3],["S",3,2],["S",2,7],["S",4,1],["S",2,2],["S",4,2],["S",2,1]]},
+  {"level":2,"start":[1,9],"escape":[17,9],"walls":[[2,3],[2,12],[3,3],[3,5],[3,6],[3,7],[3,8],[3,9],[3,10],[3,12],[3,14],[3,15],[4,10],[4,15],[5,2],[5,3],[5,5],[5,6],[5,7],[5,8],[5,10],[5,12],[5,13],[5,15],[6,5],[6,10],[6,13],[6,15],[7,2],[7,3],[7,4],[7,5],[7,7],[7,8],[7,9],[7,10],[7,11],[7,12],[7,13],[7,15],[8,7],[8,11],[8,15],[9,3],[9,4],[9,5],[9,6],[9,7],[9,9],[9,10],[9,11],[9,13],[9,14],[9,15],[10,3],[10,13],[11,3],[11,4],[11,5],[11,6],[11,7],[11,9],[11,10],[11,11],[11,12],[11,13],[11,15],[11,16],[12,6],[12,13],[13,2],[13,3],[13,4],[13,6],[13,8],[13,9],[13,10],[13,12],[13,13],[13,14],[13,15],[14,6],[14,10],[14,15],[15,3],[15,4],[15,5],[15,6],[15,7],[15,9],[15,10],[15,11],[15,12],[15,13],[15,15]],"traps":[[2,4],[11,8],[16,13]],"actions":[["S",4,1],["S",1,5],["S",4,1],["S",1,5],["S",4,2],["S",2,5],["S",4,2],["S",1,3],["S",4,2],["S",1,4],["S",4,4],["S",2,3],["S",4,2],["S",1,3],["S",4,2],["S",2,7],["S",4,1]]},
+  {"level":3,"start":[1,9],"escape":[17,9],"walls":[[2,3],[3,3],[3,5],[3,6],[3,7],[3,8],[3,9],[3,10],[3,11],[3,12],[3,14],[3,15],[4,5],[4,12],[4,15],[5,2],[5,3],[5,4],[5,5],[5,7],[5,9],[5,10],[5,11],[5,12],[5,13],[5,15],[6,3],[6,7],[6,13],[6,15],[7,3],[7,7],[7,8],[7,9],[7,10],[7,11],[7,15],[8,5],[8,7],[8,11],[8,12],[8,13],[8,14],[8,15],[9,2],[9,3],[9,5],[9,7],[9,8],[9,9],[9,11],[10,5],[10,9],[10,11],[10,13],[10,14],[10,15],[11,3],[11,4],[11,5],[11,6],[11,7],[11,9],[11,13],[12,7],[12,9],[12,10],[12,11],[12,12],[12,13],[12,14],[12,15],[12,16],[13,2],[13,3],[13,4],[13,5],[13,7],[14,5],[14,7],[14,8],[14,9],[14,10],[14,11],[14,12],[14,13],[14,14],[14,15],[15,3],[15,5],[15,8],[16,3],[16,8],[16,11]],"traps":[[13,14]],"actions":[["S",4,1],["S",2,7],["S",4,7],["S",1,4],["R",9,2],["S",4,6],["S",1,3],["S",4,2]]}
 ];
 const C = 22, NS = "http://www.w3.org/2000/svg";
 const DIR = { 1: [0, -1, "left"], 2: [0, 1, "right"], 3: [-1, 0, "up"], 4: [1, 0, "down"] };
@@ -601,7 +574,6 @@ function build() {
   });
 
   document.getElementById("sCount").textContent = m.actions.length;
-  document.getElementById("sOld").textContent = m.old;
   document.querySelectorAll("#levels button").forEach((b, i) => b.setAttribute("aria-pressed", i === L ? "true" : "false"));
   k = 0; show(true);
 }
