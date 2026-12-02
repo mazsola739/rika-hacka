@@ -1,48 +1,64 @@
 # Maze Escape Solver
 
-An optimal solver for **[Code In – Way Out: Hack the Maze](https://www.mphacks.hu/codein-wayout/)**, an online hackathon by Deutsche Telekom IT Solutions (25 June – 5 July 2024), written in TypeScript.
-It reads a 17×17 maze as XML, plans the fewest actions (steps, trap triggers and district rotations) that reach the exit, and prints them in the XML format the challenge's test engine expects.
+No player was permanently trapped in the making of this solver.
 
-**Documentation and interactive replay:** https://mazsola739.github.io/rika-hacka/
+My entry for **[Code In – Way Out: Hack the Maze](https://www.mphacks.hu/codein-wayout/)**, an
+online hackathon by Deutsche Telekom IT Solutions (25 June – 5 July 2024), written in TypeScript.
+The solver reads a 17×17 maze as XML, plans the fewest actions (steps, trap triggers and district
+rotations) that reach the exit, and prints them in the XML format the challenge's test engine
+expects.
 
-## Results
+**Live:** https://mazsola739.github.io/rika-hacka/ (documentation and an interactive replay)
 
-| Example maze | Adds | Actions | First version |
-|---|---|---|---|
-| Level 1 | walls | 11 | 11 |
-| Level 2 | traps | 17 | 21 |
-| Level 3 | district rotation | 8 | unsolved |
+## The task
 
-The solver was also run on 450 random mazes. The challenge's own test engine accepted every answer; wherever a brute-force reference could finish (204 mazes), the action count matched the true minimum. The slowest maze took 195 ms.
+Three levels of the same maze, each with a new rule:
 
-## How it works, in short
+| Level | Adds              | Actions of the solver |
+| ----- | ----------------- | --------------------- |
+| 1     | walls             | 11                    |
+| 2     | traps             | 17                    |
+| 3     | district rotation | 8                     |
+
+The answer had to build and run in the challenge's own Docker image, and the test engine of the
+organisers checked it.
+
+## What I built
 
 - **Parsing** reads the whole XML string with regular expressions, so formatting doesn't matter.
-- **A\* search** over (cell, orientation of the 9 districts, removed traps). Rotations are only planned right before the step that passes through or lands in that district, which keeps the search small without losing optimality.
-- **Reduced maze:** every district except the player's own can be rotated at any time, so reachability only depends on (cell, own district orientation, removed traps). This gives an exact "is there a way out" check and a consistent A* heuristic.
+- **A\* search** over (cell, orientation of the 9 districts, removed traps). Rotations are only
+  planned right before the step that passes through or lands in that district, which keeps the
+  search small without losing optimality.
+- **Reduced maze:** every district except the player's own can be rotated at any time, so
+  reachability only depends on (cell, own district orientation, removed traps). This gives an exact
+  "is there a way out" check and a consistent A\* heuristic.
 
-The full write-up, with the rules, the algorithm and the verification, is on the [documentation page](https://mazsola739.github.io/rika-hacka/).
+The solver was also run on 450 random mazes. The challenge's test engine accepted every answer;
+wherever a brute-force reference could finish (204 mazes), the action count matched the true
+minimum. The slowest maze took 195 ms.
 
-## Repository layout
+## The project page
 
-| Path | What it is |
-|---|---|
-| `src/` | The solver: `solution.ts` (entry point), `xml2json.ts`, `pathfinder.ts`, `json2xml.ts` |
-| `src.zip` | The submission: the `src/` folder, zipped |
-| `Dockerfile`, `test.zip`, `tsconfig.json`, `package.json` | The challenge's build and test files (unchanged) |
-| `test/` | The challenge's test engine and the three example mazes |
-| `docs/index.html` | The documentation page served by GitHub Pages |
+The page replays the solution of every level step by step, and explains the rules, the algorithm
+and the verification. It is plain HTML, CSS and JavaScript, with a light and a dark theme, the
+**footer** of my other project pages and a **Contact me** window (the message reaches me through
+[Web3Forms](https://web3forms.com)); every link to another site opens in a new tab.
 
-## Build and run
+## Built with
 
-With Docker, using the challenge's own build (level 1–3, `visualize` redraws the maze after every action):
+TypeScript · Node.js · the challenge's own Docker build and test engine
+
+## Run it
+
+With [Docker](https://www.docker.com), using the challenge's own build (level 1–3, `visualize`
+redraws the maze after every action):
 
 ```bash
 docker build --tag dt_maze_challenge .
 docker run --rm -it dt_maze_challenge 3 visualize
 ```
 
-Without Docker:
+Without Docker, with [Node.js](https://nodejs.org):
 
 ```bash
 npm install
@@ -50,10 +66,19 @@ npx -p typescript@4.9.5 tsc
 node dist/solution.js "$(cat test/example_maze_3.txt)"
 ```
 
----
+## Project structure
 
-Code In – Way Out: Hack the Maze was an online hackathon by Deutsche Telekom IT Solutions. This repository is one participant's solution, not an official Telekom project.
+| Path                                                      | What it is                                                                               |
+| --------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
+| `src/`                                                    | The solver: `solution.ts` (entry point), `xml2json.ts`, `pathfinder.ts`, `json2xml.ts`   |
+| `src.zip`                                                 | The submission: the `src/` folder, zipped                                                |
+| `Dockerfile`, `test.zip`, `tsconfig.json`, `package.json` | The challenge's build and test files (unchanged)                                         |
+| `test/`                                                   | The challenge's test engine and the three example mazes                                  |
+| `docs/index.html`                                         | The project page, served by GitHub Pages                                                 |
+
+Code In – Way Out: Hack the Maze was an online hackathon by Deutsche Telekom IT Solutions. This
+repository is one participant's solution, not an official Telekom project.
 
 ## License
 
-[MIT](LICENSE)
+The code is under the [MIT License](LICENSE).
