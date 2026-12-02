@@ -16,7 +16,7 @@
 :root {
   --bg: #f5f6f8; --surface: #ffffff; --fg: #1b1f27; --muted: #5d6573; --line: #dde2ea;
   --cell: #eceff4; --wall: #5b6374; --trap: #d4572e; --start: #6b5fd3; --exit: #1b9a73;
-  --player: #e20074; --trail: #f3a6cc; --rotate: #c08a1a; --accent: #e20074; --accent-soft: #fde6f1; --on-accent: #ffffff; --accent-text: #c4006a;
+  --player: #e20074; --trail: #f3a6cc; --rotate: #c08a1a; --accent: #e20074; --band: #e20074; --accent-soft: #fde6f1; --on-accent: #ffffff; --accent-text: #c4006a;
   --font-display: "Space Grotesk", "Segoe UI", system-ui, sans-serif;
   --font-body: "Inter", "Segoe UI", system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
@@ -25,7 +25,7 @@
 :root[data-theme="dark"] {
   --bg: #12151b; --surface: #1a1e26; --fg: #e7eaf0; --muted: #9aa3b2; --line: #2c323d;
   --cell: #222833; --wall: #7d8698; --trap: #e8754e; --start: #8f85ea; --exit: #34b98e;
-  --player: #ff4da6; --trail: #8a2d5c; --rotate: #e0aa3e; --accent: #ff5aae; --accent-soft: #3a1729; --on-accent: #2a0a1a; --accent-text: #ff6bb5; color-scheme: dark }
+  --player: #ff4da6; --trail: #8a2d5c; --rotate: #e0aa3e; --accent: #ff5aae; --band: #b0005b; --accent-soft: #3a1729; --on-accent: #2a0a1a; --accent-text: #ff6bb5; color-scheme: dark }
 
 *, *::before, *::after { box-sizing: border-box; }
 body { margin: 0; background: var(--bg); color: var(--fg); font-family: var(--font-body); font-size: 16px; line-height: 1.6; }
@@ -38,27 +38,30 @@ body { margin: 0; background: var(--bg); color: var(--fg); font-family: var(--fo
   .panels { overflow-y: auto; }
 }
 
-.top { border-top: 4px solid var(--accent); padding-block: 14px 12px; display: flex; flex-wrap: wrap; gap: 6px 24px; align-items: end; justify-content: space-between; }
+/* The header is a full-width magenta band: its shadow paints the band out to both edges of the window. */
+.top { background: var(--band); color: #fff; box-shadow: 0 0 0 100vmax var(--band); clip-path: inset(0 -100vmax); padding-block: 18px 18px; display: flex; flex-wrap: wrap; gap: 6px 24px; align-items: end; justify-content: space-between; }
 .titleblock { display: grid; gap: 2px; min-width: 0; flex: 1 1 520px; }
-.eyebrow { font: 500 11px var(--font-mono); text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin: 0; }
+.eyebrow { font: 500 11px var(--font-mono); text-transform: uppercase; letter-spacing: 0.08em; color: rgba(255, 255, 255, 0.78); margin: 0; }
 h1 { font-family: var(--font-display); font-weight: 600; font-size: clamp(26px, 3.4vw, 34px); line-height: 1.1; margin: 0; letter-spacing: -0.015em; }
-.lead { color: var(--muted); margin: 4px 0 0; max-width: 78ch; font-size: 15px; }
+.lead { color: rgba(255, 255, 255, 0.9); margin: 4px 0 0; max-width: 78ch; font-size: 15px; }
+.top a { color: #fff; }
+.top .brand { color: #fff; }
 .brand { color: var(--accent-text); font-weight: 700; }
 a { color: var(--accent-text); text-underline-offset: 3px; }
 /* Header actions: one row of same-height pill controls. */
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0; }
 .pill { display: inline-flex; align-items: center; justify-content: center; gap: 7px; height: 34px; padding: 0 14px;
-  font: 500 13px var(--font-body); color: var(--fg); background: var(--surface); border: 1px solid var(--line); border-radius: 999px;
+  font: 500 13px var(--font-body); color: #fff; background: transparent; border: 1px solid rgba(255, 255, 255, 0.7); border-radius: 999px;
   text-decoration: none; white-space: nowrap; cursor: pointer; transition: border-color .15s, color .15s; }
-.pill:hover { border-color: var(--accent); color: var(--accent-text); }
-.pill:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.pill:hover { background: #fff; border-color: #fff; color: var(--band); }
+.pill:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
 .pill svg { width: 16px; height: 16px; flex: none; fill: currentColor; }
 .pill.icon { width: 34px; padding: 0; }
 .theme-toggle .sun { display: none; }
 :root[data-theme="dark"] .theme-toggle .sun { display: block; }
 :root[data-theme="dark"] .theme-toggle .moon { display: none; }
 
-.tabs { display: flex; gap: 2px; border-bottom: 1px solid var(--line); overflow-x: auto; scrollbar-width: thin; }
+.tabs { margin-top: 4px; display: flex; gap: 2px; border-bottom: 1px solid var(--line); overflow-x: auto; scrollbar-width: thin; }
 .tab { font: 500 14px var(--font-body); color: var(--muted); background: none; border: 0; border-bottom: 3px solid transparent;
   padding: 10px 14px 9px; cursor: pointer; white-space: nowrap; border-radius: 0; }
 .tab:hover { color: var(--fg); }
@@ -108,22 +111,29 @@ button.btn[aria-pressed="true"] { border-color: var(--accent); background: var(-
 .main { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 16px; align-items: start; }
 @media (max-width: 760px) { .main { grid-template-columns: minmax(0, 1fr); } }
 .panel { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 14px; min-width: 0; }
-.levels { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+/* The level switch: one segmented control. */
+.levels { display: inline-flex; margin: 0 auto 12px; padding: 3px; gap: 3px; background: var(--bg); border: 1px solid var(--line); border-radius: 999px; }
+.levels-row { display: flex; justify-content: center; }
+.levels button.btn { border: 0; border-radius: 999px; background: none; padding: 5px 16px; font-size: 14px; }
+.levels button.btn:hover { color: var(--accent-text); }
+.levels button.btn[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); }
 .board { display: block; width: 100%; height: auto; max-width: 520px; margin: 0 auto; }
 @media (min-width: 900px) and (min-height: 620px) {
   .board { max-height: max(240px, calc(100vh - 450px)); }
   .list { max-height: max(160px, calc(100vh - 490px)) !important; }
 }
-.cell { fill: var(--cell); stroke: var(--bg); stroke-width: 0.6; }
+.cell { fill: var(--cell); }
 .edge { fill: var(--wall); }
+.boardbg { fill: var(--bg); }
+.flag { fill: #fff; }
 .st { fill: var(--start); } .ex { fill: var(--exit); }
 .dline { stroke: var(--muted); stroke-width: 1.2; opacity: 0.55; }
 .dnum { fill: var(--muted); font: 500 8px var(--font-mono); }
 .bignum { fill: var(--muted); font: 600 22px var(--font-display); }
 .wall { fill: var(--wall); } .trap { fill: var(--trap); }
-.player { fill: var(--player); stroke: var(--surface); stroke-width: 2; }
+.player { fill: var(--player); stroke: var(--surface); stroke-width: 2; filter: drop-shadow(0 0 4px var(--player)); }
 .hl { fill: none; stroke: var(--rotate); stroke-width: 3; }
-.tr { stroke: var(--trail); stroke-width: 4; stroke-linecap: round; }
+.tr { stroke: var(--trail); stroke-width: 5; stroke-linecap: round; }
 .tr.trap-move { stroke: var(--trap); stroke-dasharray: 5 5; }
 .center { fill: none; stroke: var(--accent); stroke-width: 1.5; stroke-dasharray: 3 2; }
 .mv { transition: transform .45s ease, opacity .45s ease; }
@@ -135,21 +145,21 @@ button.btn[aria-pressed="true"] { border-color: var(--accent); background: var(-
 .legend span { display: inline-flex; align-items: center; gap: 6px; }
 .sw { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
 .stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-bottom: 12px; }
-.stat { background: var(--bg); border-radius: 8px; padding: 8px 12px; min-width: 0; }
-.stat b { display: block; font-family: var(--font-display); font-size: 21px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.stat { background: var(--accent-soft); border-radius: 10px; padding: 10px 14px; min-width: 0; }
+.stat b { display: block; font-family: var(--font-display); font-size: 26px; font-weight: 600; font-variant-numeric: tabular-nums; color: var(--accent-text); line-height: 1.25; }
 .stat small { color: var(--muted); font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; }
-#sCount { color: var(--accent); }
 .list { list-style: none; margin: 0; padding: 0; display: grid; gap: 3px; max-height: 470px; overflow-y: auto; position: relative; font-size: 15px; }
-.act { display: grid; grid-template-columns: 2.2em minmax(0, 1fr) auto; gap: 8px; align-items: center; padding: 6px 10px;
+.act { display: grid; grid-template-columns: 26px minmax(0, 1fr) auto; gap: 10px; align-items: center; padding: 5px 10px;
   border-radius: 8px; cursor: pointer; border: 1px solid transparent; max-width: none; }
 .act:hover { background: var(--bg); }
 .act.cur { border-color: var(--accent); background: var(--accent-soft); }
 .act.past { color: var(--muted); }
-.act .n { font-family: var(--font-mono); font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.act .ic { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 7px; background: var(--accent-soft); color: var(--accent-text); font-size: 15px; font-weight: 700; line-height: 1; }
+.act.rot .ic { background: var(--rotate); color: #fff; }
+.act.trp .ic { background: var(--trap); color: #fff; }
+.act.cur .ic { background: var(--accent); color: var(--on-accent); }
+.act.past .ic { opacity: 0.6; }
 .act code { font-size: 12px; color: var(--muted); white-space: nowrap; background: none; border: 0; padding: 0; }
-.act.rot .t::before, .act.trp .t::before { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 2px; margin-right: 7px; }
-.act.rot .t::before { background: var(--rotate); }
-.act.trp .t::before { background: var(--trap); }
 .xml { margin: 12px 0 0; padding: 10px 12px; background: var(--bg); border-radius: 8px; font: 12px/1.6 var(--font-mono); color: var(--muted); overflow-x: auto; white-space: pre; }
 .hint { color: var(--muted); font-size: 13px; margin-top: 10px; }
 /* Footer: like the footers of my other project pages: years and stack, a joke line, then the links. */
@@ -218,7 +228,7 @@ footer a:focus-visible, .contact-open:focus-visible { outline: 2px solid var(--a
     <section id="replay" role="tabpanel" aria-labelledby="tab-replay" tabindex="0">
       <div class="main">
         <div class="panel">
-          <div class="levels" id="levels" aria-label="Choose level"></div>
+          <div class="levels-row"><div class="levels" id="levels" role="group" aria-label="Choose level"></div></div>
           <svg id="board" class="board" viewBox="0 0 374 374" role="img" aria-label="17×17 maze grid showing the player's position"></svg>
           <div class="controls">
             <button class="btn" id="first" aria-label="Back to start">⏮</button>
@@ -484,6 +494,7 @@ const board = document.getElementById("board"), list = document.getElementById("
 let L = 2, k = 0, timer = null, stages = [], els = {};
 
 const svgEl = (tag, attrs) => { const e = document.createElementNS(NS, tag); for (const a in attrs) e.setAttribute(a, attrs[a]); return e; };
+const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 const topLeft = p => [(p[1] - 1) * C, (p[0] - 1) * C];
 
 function simulate(m) {
@@ -522,12 +533,13 @@ function build() {
   const m = DATA[L];
   stages = simulate(m);
   board.innerHTML = "";
+  board.appendChild(svgEl("rect", { width: 17 * C, height: 17 * C, rx: 8, class: "boardbg" }));
   for (let r = 1; r <= 17; r++) for (let c = 1; c <= 17; c++) {
     const edge = r === 1 || c === 1 || r === 17 || c === 17;
     let cls = edge ? "edge" : "cell";
     if (r === m.start[0] && c === m.start[1]) cls = "st";
     if (r === m.escape[0] && c === m.escape[1]) cls = "ex";
-    board.appendChild(svgEl("rect", { x: (c - 1) * C, y: (r - 1) * C, width: C, height: C, class: cls }));
+    board.appendChild(svgEl("rect", { x: (c - 1) * C + 1, y: (r - 1) * C + 1, width: C - 2, height: C - 2, rx: 4, class: cls }));
   }
   for (const v of [1, 6, 11, 16]) {
     board.appendChild(svgEl("line", { x1: v * C, y1: C, x2: v * C, y2: 16 * C, class: "dline" }));
@@ -537,6 +549,9 @@ function build() {
     const t = svgEl("text", { x: (((d - 1) % 3) * 5 + 1) * C + 3, y: (Math.floor((d - 1) / 3) * 5 + 1) * C + 9, class: "dnum" });
     t.textContent = d; board.appendChild(t);
   }
+  // A flag on the exit.
+  const [fx, fy] = topLeft(m.escape);
+  board.appendChild(svgEl("path", { d: `M${fx + 7} ${fy + 4}h1.6v14h-1.6z M${fx + 8.6} ${fy + 4}h7l-2 3 2 3h-7z`, class: "flag" }));
   els.trail = svgEl("g", {}); board.appendChild(els.trail);
   els.items = stages[0].items.map(o => {
     const e = svgEl("rect", { x: 1.5, y: 1.5, width: C - 3, height: C - 3, rx: o.trap ? 7 : 3, class: (o.trap ? "trap" : "wall") + " mv" });
@@ -551,9 +566,11 @@ function build() {
     li.className = "act" + (s.district ? " rot" : "") + (s.trapAt ? " trp" : "");
     li.tabIndex = 0;
     const a = s.action;
-    li.innerHTML = '<span class="n">' + (i + 1) + '.</span><span class="t"></span><code>' +
+    // An arrow for a step, a turning arrow for a rotation.
+    const icon = a[0] === "S" ? { 1: "←", 2: "→", 3: "↑", 4: "↓" }[a[1]] : a[2] === 1 ? "↺" : "↻";
+    li.innerHTML = '<span class="ic" aria-hidden="true">' + icon + '</span><span class="t"></span><code>' +
       (a[0] === "S" ? "Step " + a[1] + " · " + a[2] : "Rotate " + a[1] + " · " + a[2]) + "</code>";
-    li.querySelector(".t").textContent = s.label;
+    li.querySelector(".t").textContent = (i + 1) + ". " + s.label;
     li.onclick = () => { stop(); k = i + 1; show(true); };
     li.onkeydown = e => { if (e.key === "Enter") li.onclick(); };
     list.appendChild(li);
@@ -565,7 +582,30 @@ function build() {
   k = 0; show(true);
 }
 
-const place = (e, p) => { const [x, y] = topLeft(p); e.style.transform = "translate(" + x + "px," + y + "px)"; };
+/* Every transform has the same four parts, so the browser can animate between any two of them:
+   a turn by `deg` around the point (cx, cy), then the move to the cell. Without a turn it is just the move. */
+const move = (e, p, deg = 0, cx = 0, cy = 0) => {
+  const [x, y] = topLeft(p);
+  e.style.transform = `translate(${cx}px,${cy}px) rotate(${deg}deg) translate(${-cx}px,${-cy}px) translate(${x}px,${y}px)`;
+};
+const place = (e, p) => move(e, p);
+
+// A rotation, animated: the walls and traps of the district swing a quarter turn around its centre.
+function turnDistrict(prev, s) {
+  const d = s.district, cx = (((d - 1) % 3) * 5 + 3.5) * C, cy = (Math.floor((d - 1) / 3) * 5 + 3.5) * C;
+  const deg = s.action[2] === 1 ? -90 : 90;
+  const inside = o => Math.abs((o.c - 0.5) * C - cx) < 2.5 * C && Math.abs((o.r - 0.5) * C - cy) < 2.5 * C;
+  prev.items.forEach((o, i) => {
+    if (!inside(o)) return;
+    const e = els.items[i];
+    e.style.transition = "none";
+    move(e, [o.r, o.c], 0, cx, cy);
+    e.getBoundingClientRect();
+    e.style.transition = "";
+    move(e, [o.r, o.c], deg, cx, cy);
+    setTimeout(() => { if (stages[k] !== s) return; e.style.transition = "none"; place(e, [s.items[i].r, s.items[i].c]); e.getBoundingClientRect(); e.style.transition = ""; }, 480);
+  });
+}
 
 function keepInList(li) {
   if (li.offsetTop < list.scrollTop) list.scrollTop = li.offsetTop;
@@ -574,7 +614,10 @@ function keepInList(li) {
 
 function show(instant) {
   const s = stages[k];
-  s.items.forEach((o, i) => { place(els.items[i], [o.r, o.c]); els.items[i].style.opacity = o.on ? 1 : 0; });
+  const animateTurn = s.district && !instant && !reducedMotion.matches;
+  if (animateTurn) turnDistrict(stages[k - 1], s);
+  else s.items.forEach((o, i) => place(els.items[i], [o.r, o.c]));
+  s.items.forEach((o, i) => { els.items[i].style.opacity = o.on ? 1 : 0; });
   els.trail.innerHTML = "";
   for (let i = 1; i <= k; i++) {
     const g = stages[i].seg; if (!g) continue;
