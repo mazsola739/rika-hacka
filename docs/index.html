@@ -183,6 +183,21 @@ footer a:focus-visible, .contact-open:focus-visible { outline: 2px solid var(--a
 .contact { width: min(440px, 100vw - 32px); max-height: calc(100dvh - 32px); margin: auto; padding: 22px; border: 1px solid var(--line); border-radius: 12px;
   background: var(--surface); color: var(--fg); text-align: left; box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25); }
 .contact::backdrop { background: rgba(0, 0, 0, 0.5); }
+/* The code window: the Code map's file names open the source here, read straight from the repository. */
+.code-open { font: inherit; color: var(--accent-text); background: none; border: 0; padding: 0; cursor: pointer; text-align: left; }
+.code-open code { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+.code-open:hover code { border-color: var(--accent); }
+.code-open:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 5px; }
+.codeview { width: min(980px, 100vw - 32px); height: calc(100dvh - 48px); max-height: none; }
+.codeview[open] { display: flex; flex-direction: column; }
+.codeview .contact-top { margin-bottom: 12px; }
+.codeview h2 { font-family: var(--font-mono); font-size: 17px; }
+.codeview .contact-lead { margin: 4px 0 0; }
+.codebody { flex: 1 1 0; min-height: 0; overflow: auto; font-size: 13px; line-height: 1.55; counter-reset: line; white-space: pre; }
+.codebody .ln { display: block; counter-increment: line; }
+.codebody .ln::before { content: counter(line); display: inline-block; width: 3.2em; margin-right: 14px; padding-right: 10px; text-align: right;
+  color: var(--muted); border-right: 1px solid var(--line); user-select: none; }
+.codebody:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .contact-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; margin-bottom: 14px; }
 .contact h2 { font-family: var(--font-display); font-weight: 600; font-size: 20px; line-height: 1.2; margin: 0; }
 .contact-lead, .contact-note { color: var(--muted); font-size: 14px; }
@@ -445,12 +460,22 @@ node dist/solution.js "$(cat test/example_maze_3.txt)"</code></pre>
         <div class="tablewrap"><table>
           <thead><tr><th>File</th><th>Responsibility</th><th>Main parts</th></tr></thead>
           <tbody>
-            <tr><td><a href="https://github.com/mazsola739/rika-hacka/blob/main/src/solution.ts" target="_blank" rel="noopener"><code>src/solution.ts</code></a></td><td>Entry point. Reads the maze from the command line, prints the answer, and prints an empty <code>&lt;Actions&gt;</code> if anything goes wrong.</td><td>–</td></tr>
-            <tr><td><a href="https://github.com/mazsola739/rika-hacka/blob/main/src/xml2json.ts" target="_blank" rel="noopener"><code>src/xml2json.ts</code></a></td><td>Maze XML to data: level, start, exit, walls and traps (1-based, as in the XML).</td><td><code>xml2json</code></td></tr>
-            <tr><td><a href="https://github.com/mazsola739/rika-hacka/blob/main/src/pathfinder.ts" target="_blank" rel="noopener"><code>src/pathfinder.ts</code></a></td><td>The solver: board geometry, rotation tables, the reduced maze, the A* search and turning states back into actions.</td><td><code>buildModel</code>, <code>forEachReducedStep</code>, <code>buildEstimate</code>, <code>isSolvable</code>, <code>expand</code>, <code>search</code>, <code>toActions</code>, <code>findPath</code></td></tr>
-            <tr><td><a href="https://github.com/mazsola739/rika-hacka/blob/main/src/json2xml.ts" target="_blank" rel="noopener"><code>src/json2xml.ts</code></a></td><td>Actions to the XML format the engine reads.</td><td><code>json2xml</code></td></tr>
+            <tr><td><button class="code-open" type="button" data-file="src/solution.ts"><code>src/solution.ts</code></button></td><td>Entry point. Reads the maze from the command line, prints the answer, and prints an empty <code>&lt;Actions&gt;</code> if anything goes wrong.</td><td>–</td></tr>
+            <tr><td><button class="code-open" type="button" data-file="src/xml2json.ts"><code>src/xml2json.ts</code></button></td><td>Maze XML to data: level, start, exit, walls and traps (1-based, as in the XML).</td><td><code>xml2json</code></td></tr>
+            <tr><td><button class="code-open" type="button" data-file="src/pathfinder.ts"><code>src/pathfinder.ts</code></button></td><td>The solver: board geometry, rotation tables, the reduced maze, the A* search and turning states back into actions.</td><td><code>buildModel</code>, <code>forEachReducedStep</code>, <code>buildEstimate</code>, <code>isSolvable</code>, <code>expand</code>, <code>search</code>, <code>toActions</code>, <code>findPath</code></td></tr>
+            <tr><td><button class="code-open" type="button" data-file="src/json2xml.ts"><code>src/json2xml.ts</code></button></td><td>Actions to the XML format the engine reads.</td><td><code>json2xml</code></td></tr>
           </tbody>
         </table></div>
+        <dialog class="contact codeview" id="codeview" aria-labelledby="codeTitle">
+          <div class="contact-top">
+            <div>
+              <h2 id="codeTitle"></h2>
+              <p class="contact-lead" id="codeLead"></p>
+            </div>
+            <button class="contact-close" id="codeClose" type="button" aria-label="Close">✕</button>
+          </div>
+          <pre class="code codebody" id="codeBody" tabindex="0"></pre>
+        </dialog>
       </div>
     </section>
   </main>
@@ -745,6 +770,35 @@ fromHash();
 
 // Web3Forms (https://web3forms.com) sends the message to me by e-mail. The key is public: it can
 // only send messages to my own inbox. The same form is on my other project pages.
+(function codeWindow() {
+  const dialog = document.getElementById("codeview"), body = document.getElementById("codeBody");
+  const title = document.getElementById("codeTitle"), lead = document.getElementById("codeLead");
+  const files = new Map();
+  const load = file => {
+    if (!files.has(file)) files.set(file, fetch("https://raw.githubusercontent.com/mazsola739/rika-hacka/main/" + file)
+      .then(r => { if (!r.ok) throw new Error(r.status); return r.text(); })
+      .catch(e => { files.delete(file); throw e; }));
+    return files.get(file);
+  };
+  const lines = text => {
+    body.textContent = "";
+    for (const line of text.replace(/\r/g, "").replace(/\n$/, "").split("\n")) {
+      const span = document.createElement("span"); span.className = "ln"; span.textContent = line || " "; body.appendChild(span);
+    }
+  };
+  document.querySelectorAll(".code-open").forEach(b => b.addEventListener("click", () => {
+    const file = b.dataset.file, about = b.closest("tr").cells[1].textContent.trim();
+    title.textContent = file; lead.textContent = about; body.textContent = "Loading…"; body.scrollTop = 0;
+    dialog.showModal();
+    load(file).then(text => {
+      if (title.textContent !== file) return;
+      lines(text); lead.textContent = about + " · " + body.childElementCount + " lines";
+    }, () => { if (title.textContent === file) body.textContent = "The file could not be loaded. Check your connection and try again."; });
+  }));
+  document.getElementById("codeClose").addEventListener("click", () => dialog.close());
+  dialog.addEventListener("click", e => { if (e.target === dialog) dialog.close(); });
+})();
+
 (function contactDialog() {
   const dialog = document.getElementById("contact"), form = document.getElementById("contactForm");
   const send = form.querySelector(".contact-send"), status = form.querySelector(".contact-status");
