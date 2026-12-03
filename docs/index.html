@@ -15,8 +15,8 @@
 /* Layout: one-screen app on desktop (header, tab bar, scrolling tab panel); normal page flow on phones. Replay is the opening tab. */
 :root {
   --bg: #f5f6f8; --surface: #ffffff; --fg: #1b1f27; --muted: #5d6573; --line: #dde2ea;
-  --cell: #eceff4; --wall: #5b6374; --trap: #eec000; --start: #2f6fdb; --exit: #1b9a73;
-  --player: #e20074; --trail: #f3a6cc; --rotate: #7b4fd6; --accent: #e20074; --accent-soft: #fde6f1; --on-accent: #ffffff; --accent-text: #c4006a;
+  --cell: #f7f7f8; --wall: #b1b1b4; --trap: #2b2b2d; --start: #f080ba; --exit: #9e0051;
+  --player: #e20074; --trail: #f3a6cc; --rotate: #e20074; --accent: #e20074; --accent-soft: #fde6f1; --on-accent: #ffffff; --accent-text: #c4006a;
   --font-display: "Space Grotesk", "Segoe UI", system-ui, sans-serif;
   --font-body: "Inter", "Segoe UI", system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
@@ -24,8 +24,8 @@
 /* The page always opens in light mode; the toggle switches to dark for the current visit only (not remembered). */
 :root[data-theme="dark"] {
   --bg: #12151b; --surface: #1a1e26; --fg: #e7eaf0; --muted: #9aa3b2; --line: #2c323d;
-  --cell: #222833; --wall: #7d8698; --trap: #f7d046; --start: #5b9bff; --exit: #34b98e;
-  --player: #ff4da6; --trail: #8a2d5c; --rotate: #a98bf5; --accent: #ff5aae; --accent-soft: #3a1729; --on-accent: #2a0a1a; --accent-text: #ff6bb5; color-scheme: dark }
+  --cell: #242426; --wall: #57575a; --trap: #e7e7e9; --start: #f080ba; --exit: #c00063;
+  --player: #ff4da6; --trail: #8a2d5c; --rotate: #ff4da6; --accent: #ff5aae; --accent-soft: #3a1729; --on-accent: #2a0a1a; --accent-text: #ff6bb5; color-scheme: dark }
 
 *, *::before, *::after { box-sizing: border-box; }
 body { margin: 0; background: var(--bg); color: var(--fg); font-family: var(--font-body); font-size: 16px; line-height: 1.6; overflow-x: clip; }
