@@ -201,20 +201,25 @@ footer a:focus-visible, .contact-open:focus-visible { outline: 2px solid var(--a
 .contact-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; margin-bottom: 14px; }
 .contact h2 { font-family: var(--font-display); font-weight: 600; font-size: 20px; line-height: 1.2; margin: 0; }
 .contact-lead, .contact-note { color: var(--muted); font-size: 14px; }
-.contact-note { font-size: 12px; line-height: 1.5; }
-.contact-close { flex: none; display: grid; place-items: center; width: 32px; height: 32px; font: inherit; color: var(--fg); background: none; border: 1px solid var(--line); border-radius: 8px; cursor: pointer; }
+.contact-note { font-size: 0.65rem; line-height: 1.4; margin: 0; }
+/* Round, like the replay's back-to-start button. */
+.contact-close { flex: none; display: grid; place-items: center; width: 38px; height: 38px; font: inherit; color: var(--fg); background: var(--surface); border: 1px solid var(--line); border-radius: 999px; cursor: pointer; }
 .contact-close:hover { border-color: var(--accent); color: var(--accent-text); }
 .contact-close:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .contact form { display: grid; gap: 12px; font-size: 14px; }
 .contact label { display: grid; gap: 4px; font-weight: 500; }
 .contact input, .contact textarea { font: 400 15px var(--font-body); color: var(--fg); background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 8px 12px; resize: vertical; }
+/* The window never scrolls: on a short screen the message box gets smaller (everything else is about 450px). */
+.contact textarea { height: clamp(2.5em, 100dvh - 450px, 120px); }
 .contact input:focus-visible, .contact textarea:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
-.contact-send { justify-self: center; justify-content: center; width: 160px; margin-top: 4px; font: 500 15px var(--font-body); color: var(--on-accent); background: var(--accent);
-  border: 1px solid var(--accent); border-radius: 8px; padding: 7px 13px; cursor: pointer; }
+/* The same size as the replay buttons, filled like the chosen level, on the right. */
+.contact-row { display: flex; align-items: center; justify-content: flex-end; gap: 12px; }
+.contact-send { flex: none; height: 38px; padding: 0 16px; font: 500 15px var(--font-body); color: var(--on-accent); background: var(--accent);
+  border: 1px solid var(--accent); border-radius: 999px; cursor: pointer; }
 .contact-send:hover { filter: brightness(1.06); }
 .contact-send:disabled { opacity: 0.6; cursor: default; }
 .contact-send:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-.contact-status { min-height: 1.6em; text-align: center; }
+.contact-status { margin: 0; text-align: right; }
 /* One screen on desktop: a slimmer header and footer, and the replay fills the rest of the window.
    The board and the action list take whatever height is left; everything else keeps its size. */
 @media (min-width: 900px) and (min-height: 540px) {
@@ -495,20 +500,23 @@ node dist/solution.js "$(cat test/example_maze_3.txt)"</code></pre>
       <dialog class="contact" id="contact" aria-labelledby="contactTitle">
         <div class="contact-top">
           <div>
-            <h2 id="contactTitle">Get in touch</h2>
-            <p class="contact-lead">Write me a message and I'll write back.</p>
+            <h2 id="contactTitle">Drop me a line</h2>
+            <p class="contact-lead">A question, an idea or just a hello – my inbox isn't picky.</p>
           </div>
           <button class="contact-close" id="contactClose" type="button" aria-label="Close">✕</button>
         </div>
         <form id="contactForm">
-          <label>Name <input name="name" required maxlength="100" autocomplete="name"></label>
+          <label>Name <input name="name" autofocus required maxlength="100" autocomplete="name"></label>
           <label>E-mail <input name="email" type="email" required maxlength="200" autocomplete="email"></label>
-          <label>Message <textarea name="message" required maxlength="5000" rows="5"></textarea></label>
+          <label>Message <textarea name="message" required maxlength="5000"></textarea></label>
           <!-- People don't see it, spam bots tick it. -->
           <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true" hidden>
-          <button class="contact-send" type="submit">Send message</button>
-          <p class="contact-status" role="status"></p>
-          <p class="contact-note">Your message reaches my inbox through Web3Forms. I only use your name and e-mail address to write back to you.</p>
+          <!-- One row: the status on the left, the button on the right. -->
+          <div class="contact-row">
+            <p class="contact-status" role="status"></p>
+            <button class="contact-send" type="submit">Send message</button>
+          </div>
+          <p class="contact-note">Your message reaches me through Web3Forms. I only use your name and e-mail address to reply.</p>
         </form>
       </dialog>
     </div>
