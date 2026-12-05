@@ -53,6 +53,14 @@ body::after { z-index: -1; background: linear-gradient(90deg, rgba(var(--wash), 
 }
 /* The header itself is only the title and the two buttons, kept low so the replay gets the height. */
 .top { padding-block: 18px 12px; display: flex; gap: 16px 24px; align-items: flex-start; justify-content: space-between; }
+/* On a wider screen the title block sits in the middle, the two round buttons stay top right. */
+@media (min-width: 700px) {
+  .top { position: relative; justify-content: center; text-align: center; padding-inline: 96px; }
+  .top .titleblock { justify-items: center; flex: 0 1 auto; }
+  .top .lead { max-width: 62ch; }
+  .top .actions { position: absolute; right: 0; top: 18px; }
+}
+@media (min-width: 900px) and (min-height: 540px) { .top .actions { top: 14px; } }
 .titleblock { display: grid; gap: 2px; min-width: 0; flex: 1 1 0; }
 .eyebrow { font: 500 11px var(--font-mono); text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent-text); margin: 0; }
 h1 { font-family: var(--font-display); font-weight: 600; font-size: clamp(26px, 3.4vw, 34px); line-height: 1.1; margin: 0; letter-spacing: -0.015em; }
