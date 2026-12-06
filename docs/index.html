@@ -279,6 +279,26 @@ footer a:focus-visible, .contact-open:focus-visible { outline: 2px solid var(--a
   .app:has(#replay[hidden]) .panels { overflow: visible; }
 }
 @media (max-width: 600px) { .panel-doc { padding: 18px 16px; } }
+/* Phones: the four result cards two by two, smaller, so the task starts after one short block. */
+@media (max-width: 600px) {
+  .panel-doc .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .panel-doc .card { padding: 8px 12px; border-radius: 10px; }
+  .panel-doc .card small { font-size: 10px; }
+  .panel-doc .card b { font-size: 22px; margin-top: 2px; }
+  .panel-doc .card span { font-size: 12px; line-height: 1.35; }
+  /* the steps one under the other, the arrows pointing down between them */
+  .flow { flex-direction: column; gap: 2px; }
+  .node { flex: none; padding: 6px 12px; }
+  .flow .arrow { transform: rotate(90deg); line-height: 1; font-size: 15px; }
+}
+/* Phones: the two round buttons top right next to the short label; the title and the intro get the full width. */
+@media (max-width: 699px) {
+  .top { position: relative; display: block; padding-top: 16px; }
+  .top .actions { position: absolute; top: 14px; right: 0; }
+  .top .eyebrow { padding-right: 96px; min-height: 38px; display: flex; align-items: center; font-size: 10px; }
+  .top h1 { margin-top: 4px; }
+  .top .lead { max-width: none; font-size: 14px; line-height: 1.55; }
+}
 </style>
 </head>
 <body>
